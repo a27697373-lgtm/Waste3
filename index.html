@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>폐기물처리공학 기말고사 완벽 대비 (The Professor's Secret Note)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Marked for Markdown parsing in chat -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 600px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 300px; 
+            max-height: 400px; 
+        } 
+        @media (min-width: 768px) { 
+            .chart-container { height: 350px; } 
+        }
+        .blur-reveal { filter: blur(4px); transition: filter 0.3s ease; cursor: pointer; user-select: none; }
+        .blur-reveal:hover, .blur-reveal.revealed { filter: blur(0); }
+        .trap-box { border-left: 4px solid #ef4444; background-color: #fef2f2; }
+        .story-box { border-left: 4px solid #3b82f6; background-color: #eff6ff; }
+        
+        /* Chat Widget Styles */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        .chat-window {
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        .chat-window.open { display: flex; }
+        .chat-messages { flex-1: 1; overflow-y: auto; padding: 1rem; background-color: #f8fafc; }
+        .message { margin-bottom: 0.75rem; max-width: 85%; padding: 0.75rem; rounded: 0.75rem; font-size: 0.875rem; line-height: 1.4; }
+        .message.user { background-color: #3b82f6; color: white; align-self: flex-end; margin-left: auto; border-bottom-right-radius: 0; }
+        .message.ai { background-color: #ffffff; border: 1px solid #e2e8f0; color: #1e293b; align-self: flex-start; margin-right: auto; border-bottom-left-radius: 0; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+        
+        /* Typing Indicator */
+        .typing-indicator span {
+            display: inline-block; width: 6px; height: 6px; background-color: #94a3b8; border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out both; margin: 0 1px;
+        }
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+        /* Custom Scrollbar for better UI */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+    <!-- CSS FIX APPLIED: Changed min-h-screen to h-screen for desktop to force internal scrolling -->
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col md:flex-row h-screen overflow-hidden">
+
+    <!-- Navigation Sidebar -->
+    <!-- Added md:overflow-y-auto to allow sidebar scrolling on short screens -->
+    <nav class="bg-slate-900 text-white w-full md:w-64 flex-shrink-0 flex flex-col justify-between shadow-xl z-20 md:overflow-y-auto">
+        <div class="p-6 border-b border-slate-700">
+            <h1 class="text-xl font-black tracking-tight text-blue-400">폐기물처리공학</h1>
+            <p class="text-sm text-slate-400 mt-1">기말고사 족집게 요약</p>
+            <div class="mt-4 text-xs bg-blue-900/50 p-2 rounded text-blue-200 border border-blue-800">
+                <span class="font-bold">📢 교수님 말씀:</span><br>
+                "이번 시험은 3파트에서 100% 나온다. 숫자만 바꿔 내니까 함정에 빠지지 마라."
+            </div>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto">
+            <ul class="space-y-1 p-3">
+                <li>
+                    <button onclick="nav('part1')" class="nav-btn w-full text-left px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors flex items-center group active-nav bg-blue-600">
+                        <span class="w-8 h-8 rounded-full bg-slate-700 group-hover:bg-slate-600 flex items-center justify-center mr-3 text-xs font-bold text-white shadow-inner">01</span>
+                        <div>
+                            <span class="block font-bold">The "Killer" Voca</span>
+                            <span class="text-xs text-slate-400">원서 빈칸 뚫기 (Ch.12)</span>
+                        </div>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="nav('part2')" class="nav-btn w-full text-left px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors flex items-center group">
+                        <span class="w-8 h-8 rounded-full bg-slate-700 group-hover:bg-slate-600 flex items-center justify-center mr-3 text-xs font-bold text-white shadow-inner">02</span>
+                        <div>
+                            <span class="block font-bold">The "Trap" Avoider</span>
+                            <span class="text-xs text-slate-400">계산 문제 실전 풀이</span>
+                        </div>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="nav('part3')" class="nav-btn w-full text-left px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors flex items-center group">
+                        <span class="w-8 h-8 rounded-full bg-slate-700 group-hover:bg-slate-600 flex items-center justify-center mr-3 text-xs font-bold text-white shadow-inner">03</span>
+                        <div>
+                            <span class="block font-bold">Professor's Theory</span>
+                            <span class="text-xs text-slate-400">침출수 & 슬러지 심화</span>
+                        </div>
+                    </button>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="p-4 border-t border-slate-700 text-xs text-center text-slate-500">
+            Based on Lecture & Textbook Data<br>
+            <span class="text-indigo-400 font-bold mt-1 block">✨ Powered by Gemini</span>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <!-- overflow-y-auto ensures THIS area scrolls while the sidebar stays fixed -->
+    <main class="flex-1 overflow-y-auto relative p-4 md:p-8 scroll-smooth" id="main-content">
+        
+        <!-- SECTION 1: VOCABULARY -->
+        <section id="part1" class="space-y-8 max-w-5xl mx-auto animate-fade-in pb-24">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <div class="mb-6">
+                    <h2 class="text-3xl font-black text-slate-900 mb-2">PART 1. 원서 빈칸 뚫기 (Ch.12)</h2>
+                    <p class="text-slate-600">Table 12-3, 12-4 중심. 영어 문장이나 표의 빈칸 채우기 문제가 출제됩니다. <br>
+                    <span class="text-blue-600 font-bold">Tip: 마우스를 올리거나 클릭하여 정답을 확인하세요.</span></p>
+                </div>
+
+                <!-- Table 12-3 Interaction -->
+                <div class="mb-10">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold flex items-center">
+                            <span class="bg-slate-800 text-white text-xs px-2 py-1 rounded mr-2">Table 12-3</span>
+                            Sludge Characteristics
+                        </h3>
+                        <button onclick="toggleAllReveals()" class="text-xs bg-slate-200 hover:bg-slate-300 px-3 py-1 rounded font-bold transition">전체 정답 보기/숨기기</button>
+                    </div>
+                    <div class="overflow-x-auto rounded-lg border border-slate-200">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-100 text-slate-700 uppercase font-bold">
+                                <tr>
+                                    <th class="px-6 py-3">Sludge Type</th>
+                                    <th class="px-6 py-3">Description (Origin)</th>
+                                    <th class="px-6 py-3">Color (핵심)</th>
+                                    <th class="px-6 py-3">Odor (핵심)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr class="bg-white hover:bg-slate-50">
+                                    <td class="px-6 py-4 font-bold">Raw (Primary)</td>
+                                    <td class="px-6 py-4 text-slate-500">From sedimentation tanks</td>
+                                    <td class="px-6 py-4"><span class="blur-reveal bg-slate-100 px-2 py-1 rounded text-slate-800 font-medium">Gray, Yellowish</span></td>
+                                    <td class="px-6 py-4"><span class="blur-reveal bg-red-50 text-red-600 px-2 py-1 rounded font-medium">Offensive</span></td>
+                                </tr>
+                                <tr class="bg-white hover:bg-slate-50 border-l-4 border-l-red-500">
+                                    <td class="px-6 py-4 font-bold text-red-600">Septic</td>
+                                    <td class="px-6 py-4 text-slate-500">Long time storage</td>
+                                    <td class="px-6 py-4"><span class="blur-reveal bg-slate-900 text-white px-2 py-1 rounded">Black</span></td>
+                                    <td class="px-6 py-4"><span class="blur-reveal bg-red-100 text-red-700 px-2 py-1 rounded font-bold">Very Offensive (H₂S)</span></td>
+                                </tr>
+                                <tr class="bg-white hover:bg-slate-50">
+                                    <td class="px-6 py-4 font-bold">Activated</td>
+                                    <td class="px-6 py-4 text-slate-500">Biological process</td>
+                                    <td class="px-6 py-4"><span class="blur-reveal bg-yellow-100 text-yellow-800 px-2 py-1 rounded">Brown</span></td>
+                                    <td class="px-6 py-4"><span class="blur-reveal bg-green-100 text-green-800 px-2 py-1 rounded font-bold">Earthy (흙냄새)</span></td>
+                                </tr>
+                                <tr class="bg-white hover:bg-slate-50 border-l-4 border-l-blue-500">
+                                    <td class="px-6 py-4 font-bold text-blue-600">Digested</td>
+                                    <td class="px-6 py-4 text-slate-500">Anaerobic digestion</td>
+                                    <td class="px-6 py-4"><span class="blur-reveal bg-slate-800 text-white px-2 py-1 rounded">Black</span></td>
+                                    <td class="px-6 py-4"><span class="blur-reveal bg-blue-100 text-blue-800 px-2 py-1 rounded font-bold">Tarry (타르), Earthy</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Table 12-4 Visualization -->
+                <div>
+                    <h3 class="text-xl font-bold flex items-center mb-4">
+                        <span class="bg-slate-800 text-white text-xs px-2 py-1 rounded mr-2">Table 12-4</span>
+                        Untreated vs. Digested Sludge (VS Content)
+                    </h3>
+                    <p class="text-sm text-slate-500 mb-4">소화(Digestion) 과정을 거치면 유기물(Volatile Solids) 함량이 어떻게 변하는지 확인하세요. <br>시험에서 <span class="font-mono bg-slate-100 px-1">Untreated</span>와 <span class="font-mono bg-slate-100 px-1">Digested</span>의 수치 비교가 나옵니다.</p>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2">
+                            <div class="chart-container">
+                                <canvas id="vocabChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-lg flex flex-col justify-center text-sm">
+                            <h4 class="font-bold text-slate-800 mb-2 border-b pb-2">핵심 비교 포인트</h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <span class="text-red-500 mr-2 font-bold">⬇️</span>
+                                    <span><strong>Volatile Solids (유기물):</strong><br>생슬러지(60~80%) → 소화슬러지(30~60%)로 대폭 감소.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-blue-500 mr-2 font-bold">⬆️</span>
+                                    <span><strong>Fixed Solids (무기물):</strong><br>상대적 비율 증가.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-green-500 mr-2 font-bold">✅</span>
+                                    <span><strong>Protein:</strong><br>소화 과정에서 분해되어 감소함.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: CALCULATIONS -->
+        <section id="part2" class="space-y-8 max-w-5xl mx-auto hidden animate-fade-in pb-24">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <div class="mb-6">
+                    <h2 class="text-3xl font-black text-slate-900 mb-2">PART 2. 계산 문제 (The Trap Avoider)</h2>
+                    <p class="text-slate-600">교재 585p 중심. 숫자만 바꿔서 출제됩니다. <br>직접 값을 입력해보며 함정을 확인하세요.</p>
+                </div>
+
+                <!-- Calculator 1: Volume Reduction -->
+                <div class="mb-12 border-b border-slate-100 pb-12">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                        <h3 class="text-lg font-bold text-slate-800 flex items-center mb-2 md:mb-0">
+                            <span class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs mr-2">1</span>
+                            슬러지 부피 감량 (Volume Reduction)
+                        </h3>
+                        <button onclick="generateProblem('volume')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs px-3 py-2 rounded-full font-bold transition flex items-center shadow-lg transform hover:scale-105">
+                            <span class="mr-1">✨</span> AI 변형 문제 생성
+                        </button>
+                    </div>
+                    
+                    <div class="bg-slate-50 p-4 rounded-lg font-mono text-sm text-center mb-6 border border-slate-200">
+                         V₁ × (100 - P₁) = V₂ × (100 - P₂)<br>
+                         <span class="text-slate-400 text-xs">P: 함수율(%), V: 부피</span>
+                    </div>
+
+                    <!-- AI Generated Problem Area -->
+                    <div id="ai-problem-area-volume" class="hidden mb-6 bg-indigo-50 border border-indigo-200 rounded-lg p-4 animate-fade-in">
+                        <h4 class="text-indigo-900 font-bold mb-2 text-sm">✨ AI가 생성한 실전 문제</h4>
+                        <p id="ai-problem-text-volume" class="text-slate-800 text-sm mb-4">문제를 생성 중입니다...</p>
+                        <button onclick="document.getElementById('ai-answer-volume').classList.toggle('hidden')" class="text-xs bg-white border border-indigo-200 text-indigo-600 px-3 py-1 rounded font-bold hover:bg-indigo-50">정답 및 풀이 보기</button>
+                        <div id="ai-answer-volume" class="hidden mt-3 pt-3 border-t border-indigo-200 text-sm text-slate-700 bg-white p-3 rounded"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1">초기 부피 (V₁) m³</label>
+                                <input type="number" id="calc1_v1" class="w-full p-2 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 focus:outline-none" value="100">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1">초기 함수율 (P₁) %</label>
+                                <input type="number" id="calc1_p1" class="w-full p-2 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 focus:outline-none" value="98">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1">최종 함수율 (P₂) %</label>
+                                <input type="number" id="calc1_p2" class="w-full p-2 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 focus:outline-none" value="96">
+                            </div>
+                            <button onclick="calculateVolume()" class="w-full bg-blue-600 text-white py-2 rounded font-bold hover:bg-blue-700 transition">계산하기</button>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-inner h-full flex flex-col justify-center items-center">
+                            <p class="text-sm text-slate-500 mb-2">결과 (나중 부피 V₂)</p>
+                            <div id="calc1_result" class="text-4xl font-black text-blue-600 mb-4">50 <span class="text-base font-normal text-slate-400">m³</span></div>
+                            
+                            <!-- TRAP BOX -->
+                            <div class="trap-box p-3 rounded text-sm w-full">
+                                <strong class="text-red-600 block mb-1">⚠️ 교수님의 함정 (Trap)</strong>
+                                <p class="text-slate-700">"함수율이 98%에서 96%로 2%만 줄었으니 부피도 조금 줄겠지?"</p>
+                                <p class="font-bold mt-1 text-slate-900">→ NO! 고형물량은 그대로이므로 부피는 절반(1/2)이 됩니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculator 2: Specific Gravity -->
+                <div class="mb-12 border-b border-slate-100 pb-12">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center">
+                        <span class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs mr-2">2</span>
+                        슬러지 비중 (Specific Gravity)
+                    </h3>
+                    <div class="bg-slate-50 p-4 rounded-lg font-mono text-sm text-center mb-6 border border-slate-200">
+                        100 / S_sl = W_w / 1.0 + S_s / SG_solid
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                         <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1">고형물 비중 (SG_solid)</label>
+                                <input type="number" id="calc2_sg" class="w-full p-2 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 focus:outline-none" value="2.5">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1">슬러지 함수율 (W_w) %</label>
+                                <input type="number" id="calc2_water" class="w-full p-2 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 focus:outline-none" value="95">
+                            </div>
+                            <button onclick="calculateSG()" class="w-full bg-blue-600 text-white py-2 rounded font-bold hover:bg-blue-700 transition">계산하기</button>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-inner h-full flex flex-col justify-center items-center">
+                             <p class="text-sm text-slate-500 mb-2">결과 (슬러지 전체 비중)</p>
+                             <div id="calc2_result" class="text-4xl font-black text-blue-600 mb-4">1.03</div>
+                             
+                             <div class="trap-box p-3 rounded text-sm w-full">
+                                <strong class="text-red-600 block mb-1">⚠️ 단위 환산 함정</strong>
+                                <p class="text-slate-700">문제에서 톤(ton)이나 kg 단위가 섞여 나올 때, 반드시 <strong>비중(무차원)</strong> 계산 후 마지막에 곱해야 합니다.</p>
+                                <p class="font-bold mt-1 text-slate-900">물의 비중은 1.0임을 잊지 마세요.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculation 3: Alum Dosage -->
+                <div>
+                     <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center">
+                        <span class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs mr-2">3</span>
+                        약품 투입량 (Alum & Sludge Production)
+                    </h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                            <h4 class="font-bold text-blue-900 mb-2">필수 암기 분자량</h4>
+                            <ul class="text-sm space-y-2 mb-4">
+                                <li class="flex justify-between border-b border-blue-200 pb-1">
+                                    <span>Alum (Al₂(SO₄)₃·18H₂O)</span>
+                                    <span class="font-mono font-bold">666</span>
+                                </li>
+                                <li class="flex justify-between border-b border-blue-200 pb-1">
+                                    <span>2 × Al(OH)₃ (침전물)</span>
+                                    <span class="font-mono font-bold">2 × 78 = 156</span>
+                                </li>
+                            </ul>
+                            <p class="text-xs text-blue-800 bg-blue-200 p-2 rounded">
+                                <strong>Tip:</strong> Alum 1g 투입 시 생성되는 슬러지(수산화알루미늄) 양은?<br>
+                                <span class="font-mono block mt-1 text-center text-lg font-bold">156 / 666 ≈ 0.234g</span>
+                            </p>
+                        </div>
+                        <div class="trap-box p-6 rounded-xl text-sm flex flex-col justify-center">
+                             <h4 class="font-bold text-red-700 mb-2 text-lg">⚠️ 최다 오답 함정</h4>
+                             <p class="text-slate-800 mb-2">문제에서 <strong>"건조 슬러지 발생량"</strong>을 묻는지, <strong>"탈수 케이크(함수율 포함) 발생량"</strong>을 묻는지 확인하세요!</p>
+                             <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                 <li>건조 슬러지 = SS 제거량 + 약품 침전물</li>
+                                 <li>탈수 케이크 = 건조 슬러지 / (1 - 함수율/100)</li>
+                             </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: THEORY & PPT -->
+        <section id="part3" class="space-y-8 max-w-5xl mx-auto hidden animate-fade-in pb-24">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <div class="mb-6">
+                    <h2 class="text-3xl font-black text-slate-900 mb-2">PART 3. PPT 이론 & 스토리텔링</h2>
+                    <p class="text-slate-600">침출수 & 슬러지 심화. 교수님이 수업 시간에 강조한 이야기와 그래프 흐름을 파악하세요.</p>
+                </div>
+
+                <!-- Leachate Formula Story -->
+                <div class="mb-10">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 border-l-4 border-blue-500 pl-3">1. 침출수 발생량 (Rational Formula)</h3>
+                    <div class="flex flex-col lg:flex-row gap-6">
+                        <div class="flex-1 bg-slate-50 p-6 rounded-xl border border-slate-200 flex flex-col justify-center items-center">
+                            <div class="text-3xl font-mono font-black text-slate-800 mb-2">Q = <span class="text-blue-600">1/360</span> CIA</div>
+                            <div class="text-sm text-slate-500 grid grid-cols-3 gap-4 w-full text-center mt-4">
+                                <div><strong>C</strong><br>유출계수</div>
+                                <div class="relative group cursor-help">
+                                    <strong class="text-red-500 border-b border-dashed border-red-500">I</strong>
+                                    <br>강우강도
+                                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 w-40 bg-slate-800 text-white text-xs p-2 rounded hidden group-hover:block mb-1">
+                                        가장 중요한 변수!<br>설계 실패의 주원인
+                                    </div>
+                                </div>
+                                <div><strong>A</strong><br>매립 면적</div>
+                            </div>
+                        </div>
+                        <div class="flex-1 story-box p-5 rounded-xl text-sm relative">
+                            <span class="absolute top-2 right-2 text-4xl opacity-10">📢</span>
+                            <h4 class="font-bold text-blue-800 mb-2">교수님의 Story: 진도 엔지니어링 파산 사례</h4>
+                            <p class="text-slate-700 leading-relaxed">
+                                "옛날에 진도 엔지니어링이 왜 망했는지 아나? 바로 <strong>강우강도(I)</strong> 산정을 잘못해서야.<br>
+                                침출수 처리장을 설계할 때 평균 강우량만 보고 작게 지었는데, 여름철 집중 호우 때 처리 용량을 초과해버렸지.<br>
+                                침출수가 넘쳐서 인근 양식장을 다 덮쳤고, 그 배상금 때문에 회사가 파산했어.<br>
+                                <span class="bg-yellow-200 px-1 font-bold text-slate-900">교훈: I(강우강도)는 항상 여유율을 두고 크게 잡아야 한다.</span>"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leachate Quality Chart -->
+                <div class="mb-10">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 border-l-4 border-green-500 pl-3">2. 침출수 수질 변화 (Time vs Quality)</h3>
+                    <p class="text-sm text-slate-600 mb-4">매립 초기(산 생성)와 후기(메탄 생성)의 수질 변화 패턴을 외우세요.</p>
+                    <div class="chart-container mb-4">
+                        <canvas id="leachateChart"></canvas>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div class="bg-red-50 p-3 rounded border border-red-100">
+                            <strong class="text-red-700 block mb-1">초기 (산 생성 단계)</strong>
+                            <ul class="list-disc list-inside text-slate-600 text-xs space-y-1">
+                                <li>pH: 낮음 (산성, 금속 용해↑)</li>
+                                <li>BOD/COD: 높음 (생물학적 처리 유리)</li>
+                                <li>휘발성 지방산(VFA) 농도 높음</li>
+                            </ul>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border border-green-100">
+                            <strong class="text-green-700 block mb-1">후기 (메탄 생성 단계)</strong>
+                            <ul class="list-disc list-inside text-slate-600 text-xs space-y-1">
+                                <li>pH: 상승 (중성~약알칼리)</li>
+                                <li>BOD/COD: 낮음 (난분해성 물질 잔존)</li>
+                                <li>물리화학적 처리 필요</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sludge Water Types Interaction -->
+                <div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 border-l-4 border-purple-500 pl-3">3. 슬러지 수분의 4가지 형태</h3>
+                    <p class="text-sm text-slate-500 mb-4">제거하기 쉬운 순서대로 나열되어 있습니다. (Outside → Inside)</p>
+                    
+                    <div class="flex flex-col space-y-2 max-w-2xl mx-auto">
+                        <!-- Box 1 -->
+                        <div class="group relative bg-blue-100 p-4 rounded-lg border-2 border-blue-200 hover:bg-blue-200 transition text-center cursor-pointer">
+                            <span class="font-bold text-blue-900">1. 간극수 (Free Water) - 70%</span>
+                            <span class="text-xs block text-blue-700">중력 농축으로 제거 가능 (가장 쉬움)</span>
+                        </div>
+                        <!-- Box 2 -->
+                        <div class="group relative bg-blue-200 p-4 rounded-lg border-2 border-blue-300 hover:bg-blue-300 transition text-center w-[90%] mx-auto cursor-pointer">
+                            <span class="font-bold text-blue-900">2. 모관결합수 (Interstitial/Capillary) - 20%</span>
+                            <span class="text-xs block text-blue-700">기계적 탈수 (압력/진공) 필요</span>
+                        </div>
+                        <!-- Box 3 -->
+                        <div class="group relative bg-blue-300 p-4 rounded-lg border-2 border-blue-400 hover:bg-blue-400 transition text-center w-[80%] mx-auto cursor-pointer">
+                            <span class="font-bold text-blue-900">3. 표면부착수 (Surface Water)</span>
+                            <span class="text-xs block text-blue-700">열 건조 필요 (에너지 많이 듦)</span>
+                        </div>
+                        <!-- Box 4 -->
+                        <div class="group relative bg-blue-400 p-4 rounded-lg border-2 border-blue-500 hover:bg-blue-500 transition text-center w-[70%] mx-auto cursor-pointer text-white">
+                            <span class="font-bold">4. 내부수 (Bound/Intracellular)</span>
+                            <span class="text-xs block opacity-90">세포 파괴/소각/동결융해 아니면 제거 불가 (가장 어려움)</span>
+                        </div>
+                    </div>
+
+                    <!-- Land Application Note -->
+                    <div class="mt-8 bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                        <h4 class="font-bold text-yellow-800 mb-2">토지 주입 (Land Application) 주의사항</h4>
+                        <p class="text-sm text-slate-700">
+                            장점은 비료 가치(N, P)가 있다는 것이지만, <strong>중금속 축적</strong>이 치명적입니다.<br>
+                            특히 <strong class="text-red-600">카드뮴(Cd), 아연(Zn)</strong> 등은 식물에 흡수되어 먹이사슬을 타고 들어옵니다.<br>
+                            (반면 납(Pb)은 토양에 고정되어 잘 이동하지 않음 - 비교 문제 주의!)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <!-- Chat Window -->
+        <div class="chat-window" id="chatWindow">
+            <div class="bg-slate-900 text-white p-4 flex justify-between items-center flex-shrink-0">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center mr-2 text-sm font-bold">AI</div>
+                    <div>
+                        <h4 class="font-bold text-sm">AI 교수님 1:1 과외</h4>
+                        <span class="text-xs text-slate-300">"무엇이든 물어보게."</span>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-slate-400 hover:text-white">✕</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai">
+                    반갑네. 기말고사 준비는 잘 되어가나? <br>
+                    침출수, 슬러지 파트에서 헷갈리는 게 있으면 물어보게. 특히 <strong>계산 문제 함정</strong>이나 <strong>Table 12-3 영어 표현</strong>은 꼭 숙지해야 해.
+                </div>
+            </div>
+            <div class="p-3 bg-white border-t border-slate-200 flex-shrink-0">
+                <div class="flex gap-2">
+                    <input type="text" id="userMessage" class="flex-1 border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-blue-500" placeholder="질문을 입력하세요..." onkeypress="handleEnter(event)">
+                    <button onclick="sendMessage()" class="bg-blue-600 text-white px-3 py-2 rounded text-sm font-bold hover:bg-blue-700 transition">전송</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Toggle Button -->
+        <button onclick="toggleChat()" class="bg-indigo-600 hover:bg-indigo-700 text-white rounded-full p-4 shadow-xl transition-transform hover:scale-105 flex items-center gap-2 group">
+            <span class="text-xl">✨</span>
+            <span class="font-bold hidden group-hover:block pr-2 transition-all">AI 교수님께 질문하기</span>
+        </button>
+    </div>
+
+    <script>
+        // --- Gemini API Setup ---
+        const apiKey = ""; // API Key injected by environment
+
+        async function callGemini(prompt) {
+            if (!apiKey) {
+                console.error("API Key not available");
+                return "API 키를 찾을 수 없습니다.";
+            }
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }]
+            };
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+                const data = await response.json();
+                return data.candidates[0].content.parts[0].text;
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                return "죄송합니다. 오류가 발생했습니다. 잠시 후 다시 시도해주세요.";
+            }
+        }
+
+        // --- Chat Logic ---
+        function toggleChat() {
+            document.getElementById('chatWindow').classList.toggle('open');
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('userMessage');
+            const message = input.value.trim();
+            if (!message) return;
+
+            // User Message UI
+            addMessage(message, 'user');
+            input.value = '';
+
+            // Loading Indicator
+            const loadingId = addLoadingIndicator();
+
+            // Construct System Prompt
+            const contextPrompt = `
+                당신은 폐기물처리공학 교수입니다. 학생이 기말고사를 준비하고 있습니다.
+                시험 범위:
+                1. 원서 (Table 12-3, 12-4): 슬러지 종류별 Color, Odor, Untreated vs Digested 차이.
+                2. 계산 문제: 슬러지 부피 감량(V1(100-P1)=V2(100-P2)), 비중 계산, Alum 약품 투입량.
+                3. 이론: 침출수 발생량 공식(Q=1/360 CIA), 진도 엔지니어링 파산 사례(강우강도 I 산정 실수), 침출수 수질 변화(초기 산성, 후기 메탄생성), 슬러지 수분 4형태(간극수~내부수).
+                
+                이 범위 내에서 학생의 질문에 답변하세요. 말투는 권위있지만 친절하게, "시험에 꼭 나온다", "함정에 빠지지 마라" 같은 멘트를 섞어서 격려해주세요. 한국어로 답변하세요.
+                
+                학생 질문: "${message}"
+            `;
+
+            // Call API
+            const reply = await callGemini(contextPrompt);
+            
+            // Remove Loading & Add AI Message
+            removeMessage(loadingId);
+            addMessage(reply, 'ai');
+        }
+
+        function addMessage(text, sender) {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = `message ${sender}`;
+            
+            // Parse Markdown for AI messages
+            if (sender === 'ai' && typeof marked !== 'undefined') {
+                div.innerHTML = marked.parse(text);
+            } else {
+                div.textContent = text;
+            }
+            
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+            return div.id;
+        }
+
+        function addLoadingIndicator() {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = 'message ai typing-indicator';
+            div.id = 'loading-' + Date.now();
+            div.innerHTML = '<span></span><span></span><span></span>';
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+            return div.id;
+        }
+
+        function removeMessage(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        // --- Problem Generation Logic ---
+        async function generateProblem(type) {
+            const area = document.getElementById(`ai-problem-area-${type}`);
+            const textEl = document.getElementById(`ai-problem-text-${type}`);
+            const answerEl = document.getElementById(`ai-answer-${type}`);
+            
+            area.classList.remove('hidden');
+            answerEl.classList.add('hidden');
+            textEl.innerHTML = '<span class="typing-indicator"><span></span><span></span><span></span></span> 문제를 생성 중입니다...';
+
+            let prompt = "";
+            if (type === 'volume') {
+                prompt = `
+                    폐기물 처리 공학 '슬러지 부피 감량'에 대한 계산 문제를 하나 만들어주세요.
+                    공식: V1 * (100 - P1) = V2 * (100 - P2)
+                    조건: V1(초기부피), P1(초기함수율), P2(최종함수율)에 랜덤한 현실적인 숫자를 넣어서 문제를 만드세요.
+                    P1은 보통 95~99%, P2는 70~90% 사이입니다.
+                    출력 형식:
+                    문제: [문제 내용]
+                    ---
+                    풀이: [단계별 상세 풀이 및 정답]
+                `;
+            }
+
+            const result = await callGemini(prompt);
+            
+            // Split result into Question and Answer based on "---" or similar separator
+            const parts = result.split('---');
+            const question = parts[0] || "문제 생성 실패";
+            const answer = parts[1] || "풀이 생성 실패";
+
+            textEl.innerHTML = marked.parse(question);
+            answerEl.innerHTML = marked.parse(answer);
+        }
+
+        // --- Navigation Logic ---
+        function nav(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('main > section').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Show selected section
+            const target = document.getElementById(sectionId);
+            target.classList.remove('hidden');
+            
+            // Highlight Button
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'active-nav');
+                btn.querySelector('span:first-child').classList.remove('bg-blue-600');
+            });
+            const activeBtn = document.querySelector(`button[onclick="nav('${sectionId}')"]`);
+            if(activeBtn) {
+                activeBtn.classList.add('bg-blue-600', 'active-nav');
+            }
+        }
+
+        // --- Part 1: Interaction Logic ---
+        function toggleAllReveals() {
+            document.querySelectorAll('.blur-reveal').forEach(el => {
+                el.classList.toggle('revealed');
+            });
+        }
+        
+        // Individual click to reveal
+        document.querySelectorAll('.blur-reveal').forEach(el => {
+            el.addEventListener('click', () => {
+                el.classList.toggle('revealed');
+            });
+        });
+
+        // --- Part 2: Calculator Logic ---
+        function calculateVolume() {
+            const v1 = parseFloat(document.getElementById('calc1_v1').value);
+            const p1 = parseFloat(document.getElementById('calc1_p1').value);
+            const p2 = parseFloat(document.getElementById('calc1_p2').value);
+            
+            if(p2 >= 100) { alert('함수율은 100% 미만이어야 합니다.'); return; }
+            
+            // V1(100-P1) = V2(100-P2)
+            // V2 = V1 * (100-P1) / (100-P2)
+            const v2 = v1 * (100 - p1) / (100 - p2);
+            document.getElementById('calc1_result').innerHTML = v2.toFixed(1) + ' <span class="text-base font-normal text-slate-400">m³</span>';
+        }
+
+        function calculateSG() {
+            const sg_solid = parseFloat(document.getElementById('calc2_sg').value);
+            const water_percent = parseFloat(document.getElementById('calc2_water').value);
+            
+            if(sg_solid <= 0) return;
+
+            const solid_percent = 100 - water_percent;
+            
+            // 100/S_sl = W_w/1.0 + S_s/SG_solid
+            // S_sl = 100 / ( W_w + S_s/SG_solid )
+            
+            const denom = water_percent + (solid_percent / sg_solid);
+            const s_sl = 100 / denom;
+            
+            document.getElementById('calc2_result').innerText = s_sl.toFixed(3);
+        }
+
+        // --- Chart Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Chart 1: VS Content (Table 12-4)
+            const ctx1 = document.getElementById('vocabChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['Volatile Solids (유기물)', 'Grease & Fats', 'Protein', 'Nitrogen'],
+                    datasets: [
+                        {
+                            label: 'Untreated (생슬러지)',
+                            data: [70, 15, 18, 4], // Representative averages
+                            backgroundColor: '#94a3b8',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Digested (소화슬러지)',
+                            data: [45, 4, 10, 3], // Representative averages
+                            backgroundColor: '#2563eb',
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: { display: false },
+                        tooltip: { mode: 'index', intersect: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, title: {display: true, text: '% of Dry Solids'} }
+                    }
+                }
+            });
+
+            // Chart 2: Leachate Phases
+            const ctx2 = document.getElementById('leachateChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: ['초기(산생성)', '중기', '후기(메탄생성)', '안정화'],
+                    datasets: [
+                        {
+                            label: 'COD/BOD 농도',
+                            data: [90, 60, 20, 5],
+                            borderColor: '#ef4444',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            fill: true,
+                            yAxisID: 'y',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'pH',
+                            data: [5.5, 6.5, 7.5, 8.0],
+                            borderColor: '#10b981',
+                            borderDash: [5, 5],
+                            yAxisID: 'y1',
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        title: { display: true, text: '매립 기간 경과에 따른 수질 변화' }
+                    },
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: { display: true, text: '농도 (Relative)' }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            min: 4,
+                            max: 10,
+                            title: { display: true, text: 'pH' },
+                            grid: { drawOnChartArea: false }
+                        }
+                    }
+                }
+            });
+
+            // Initial Calculations to show valid state
+            calculateVolume();
+            calculateSG();
+        });
+    </script>
+</body>
+</html>
